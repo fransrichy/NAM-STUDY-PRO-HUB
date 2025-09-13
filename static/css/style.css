@@ -1,0 +1,170 @@
+/* ---------------------------------------------------- */
+/* 1. Base Styling & Reset                               */
+/* ---------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Color Palette */
+    --color-primary: #4f46e5;      /* Indigo 600 */
+    --color-primary-dark: #4338ca; /* Indigo 700 */
+    --color-secondary: #10b981;    /* Green 500 */
+    --color-secondary-dark: #059669; /* Green 600 */
+    --color-neutral-100: #f3f4f6;  /* Gray 100 */
+    --color-neutral-200: #e5e7eb;  /* Gray 200 */
+    --color-neutral-900: #111827;  /* Gray 900 */
+    --color-text: #374151;         /* Gray 700 */
+    --color-text-light: #6b7280;   /* Gray 500 */
+    --color-bg: #f9fafb;           /* Gray 50 */
+
+    /* Dark Mode Colors (Optional) */
+    --color-dark-bg: #1f2937;
+    --color-dark-surface: #374151;
+    --color-dark-text: #e5e7eb;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------------------------------------------------- */
+/* 2. Layout & Structure                                */
+/* ---------------------------------------------------- */
+.container {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 1rem;
+}
+
+.flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.card {
+    background-color: white;
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* ---------------------------------------------------- */
+/* 3. Responsiveness (Mobile-First)                     */
+/* ---------------------------------------------------- */
+@media (min-width: 640px) {
+    .sm\:flex-row {
+        flex-direction: row;
+    }
+}
+
+@media (min-width: 768px) {
+    .md\:w-1\/3 {
+        width: 33.333333%;
+    }
+    .md\:w-2\/3 {
+        width: 66.666667%;
+    }
+    .md\:space-x-8 > * + * {
+        margin-left: 2rem;
+    }
+}
+
+/* ---------------------------------------------------- */
+/* 4. Typography & Readability                          */
+/* ---------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    color: var(--color-neutral-900);
+}
+
+h3 {
+    font-size: 1.5rem;
+}
+
+p {
+    font-size: 1rem;
+}
+
+/* ---------------------------------------------------- */
+/* 5. Colors & Visuals                                  */
+/* ---------------------------------------------------- */
+.bg-indigo-600 { background-color: var(--color-primary); }
+.text-white { color: white; }
+.bg-green-600 { background-color: var(--color-secondary); }
+.bg-gray-100 { background-color: var(--color-neutral-100); }
+
+/* ---------------------------------------------------- */
+/* 6. Navigation & Interaction                          */
+/* ---------------------------------------------------- */
+a, button {
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-secondary-dark);
+}
+
+/* ---------------------------------------------------- */
+/* 7. Animations & Effects                              */
+/* ---------------------------------------------------- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ---------------------------------------------------- */
+/* 8. Utility & Accessibility                           */
+/* ---------------------------------------------------- */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Simple Dark Mode via a class on body */
+.dark-mode {
+    background-color: var(--color-dark-bg);
+    color: var(--color-dark-text);
+}
+
+.dark-mode .card {
+    background-color: var(--color-dark-surface);
+}
+
+.dark-mode h1,
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4,
+.dark-mode h5,
+.dark-mode h6 {
+    color: var(--color-dark-text);
+}

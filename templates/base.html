@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NAM STUDY PRO HAB{% endblock %}</title>
+    <!-- Tailwind CSS CDN for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Add your custom CSS file if needed -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            @apply bg-gray-50 text-gray-800;
+        }
+        /* Style for flash messages */
+        .flash {
+            @apply p-4 mb-4 rounded-lg;
+        }
+        .flash.success {
+            @apply bg-green-100 text-green-700;
+        }
+        .flash.danger {
+            @apply bg-red-100 text-red-700;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+    <header class="bg-white shadow-md py-4">
+        <div class="container mx-auto px-4 md:px-8 flex justify-between items-center">
+            <!-- Logo and App Name -->
+            <a href="{{ url_for('dashboard') }}" class="flex items-center space-x-2 text-2xl font-bold text-gray-900">
+                <img src="/static/images/LOGO.jpg" alt="NAM STUDY PRO HAB Logo" class="h-10 w-10 rounded-full">
+                <span>NAM STUDY PRO HAB</span>
+            </a>
+            <nav class="hidden md:flex space-x-6">
+                <a href="{{ url_for('dashboard') }}" class="text-gray-600 hover:text-gray-900 transition-colors duration-200">Dashboard</a>
+                <a href="{{ url_for('assignments') }}" class="text-gray-600 hover:text-gray-900 transition-colors duration-200">Assignments</a>
+                <a href="{{ url_for('timetable') }}" class="text-gray-600 hover:text-gray-900 transition-colors duration-200">Timetable</a>
+                <a href="{{ url_for('career_coach') }}" class="text-gray-600 hover:text-gray-900 transition-colors duration-200">Career Coach</a>
+                <a href="{{ url_for('logout') }}" class="text-red-500 hover:text-red-700 transition-colors duration-200">Logout</a>
+            </nav>
+            <div class="md:hidden">
+                <button id="menu-button" class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu, hidden by default -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white mt-2 shadow-md">
+            <a href="{{ url_for('dashboard') }}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 transition-colors duration-200">Dashboard</a>
+            <a href="{{ url_for('assignments') }}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 transition-colors duration-200">Assignments</a>
+            <a href="{{ url_for('timetable') }}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 transition-colors duration-200">Timetable</a>
+            <a href="{{ url_for('career_coach') }}" class="block px-4 py-2 text-gray-600 hover:bg-gray-100 transition-colors duration-200">Career Coach</a>
+            <a href="{{ url_for('logout') }}" class="block px-4 py-2 text-red-500 hover:bg-red-50 transition-colors duration-200">Logout</a>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 md:px-8 py-8">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="flash {{ category }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- Content Block -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-white shadow-inner mt-8 py-4">
+        <div class="container mx-auto px-4 md:px-8 text-center text-gray-500 text-sm">
+            &copy; {{ now.year }} NAM STUDY PRO HAB. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        // Get the current year for the footer
+        document.addEventListener('DOMContentLoaded', (event) => {
+            document.querySelector('footer').innerHTML = document.querySelector('footer').innerHTML.replace('{{ now.year }}', new Date().getFullYear());
+        });
+
+        // Mobile menu toggle logic
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
